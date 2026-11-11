@@ -1,309 +1,190 @@
+// Texts for both languages. The page ships with Russian; English is swapped in by setLang().
 const translations = {
-  ru: {
-    // Navbar & brand
-    'brand.name':  'Александр Бушуев',
-    'brand.title': 'Аналитик данных',
-
-    // Nav tabs
-    'nav.portfolio': 'Портфолио',
-    'nav.resume':    'Резюме',
-
-    // Modal
-    'modal.title':    'Связаться',
-    'modal.call':     'Позвонить',
-    'modal.telegram': 'Написать в Telegram',
-    'modal.email':    'Написать email',
-
-    // Hero
-    'hero.eyebrow': 'Открыт к новым возможностям',
-    'hero.name':    'Александр Бушуев',
-    'hero.role':    'Аналитик данных & Tech Lead',
-    'hero.bio':     'Аналитик данных и Tech Lead с 5+ годами опыта в e-commerce. Специализируюсь на BI-отчётности и аналитической инфраструктуре: SQL, Power BI, DataLens, Python. Разработанные дашборды используют 2 000+ сотрудников ежедневно, одно аналитическое решение принесло ~100 млн ₽ экономии чистой прибыли в месяц.',
-    'hero.contact':  'Связаться',
-    'hero.download': 'Скачать резюме',
-
-    // Contacts
-    'resume.city':      'Москва',
-    'resume.city.long': 'Москва, Россия',
-
-    // Portfolio
-    'skills.title':   'Навыки',
-    'projects.title': 'Кейсы',
-
-    // Project 1
-    'project1.name':   'Defect Rate Report',
-    'project1.desc':   'Выявил системный рост дефектных заказов и с нуля разработал отчёт (SQL + Power BI). Снижение доли брака на 50%, экономия ~100 млн ₽ чистой прибыли в месяц.',
-    'project1.metric': '−50% брака · ~100 млн ₽/мес',
-
-    // Project 2
-    'project2.name':   'Operational Dashboard Suite',
-    'project2.desc':   'Спроектировал и вывел в production 30+ регулярных дашбордов (Power BI / DataLens) для кросс-функциональных команд. Сокращение time-to-insight по ключевым операционным метрикам.',
-    'project2.metric': '2 000+ DAU · 30+ дашбордов',
-
-    // Project 3
-    'project3.name':   'DataLens Migration',
-    'project3.desc':   'Инициировал и реализовал перевод аналитической инфраструктуры на DataLens. Унифицировал слои трансформации данных, что сократило среднее время разработки новых дашбордов.',
-    'project3.metric': 'Ускорение разработки · Унификация стека',
-
-    // Project 4
-    'project4.name':   'Logistics KPI Automation',
-    'project4.desc':   'Автоматизировал ежедневную операционную отчётность по KPI логистики с помощью Python (Pandas) + SQL. Устранена рутинная ручная работа для всей команды.',
-    'project4.metric': '~15 ч/нед ручной работы устранено',
-
-    // Project 5
-    'project5.name':   'Analytics Team Development',
-    'project5.desc':   'Выстроил систему менторства для 5 аналитиков: 3 из 5 получили повышение до Senior за 2 года. Внедрил стандарты code review и шаблоны архитектурных решений.',
-    'project5.metric': '3 из 5 → Senior за 2 года',
-
-    // Resume section titles
-    'resume.contact':   'Контакты',
-    'resume.skills':    'Навыки',
-    'resume.education': 'Образование',
-    'resume.languages': 'Языки',
-    'resume.experience': 'Опыт работы',
-
-    // Skill categories
-    'skills.cat.languages': 'Языки',
-    'skills.cat.bi':        'BI & Визуализация',
-    'skills.cat.analytics': 'Аналитика',
-    'skills.cat.tools':     'Инструменты',
-
-    // Education
-    'edu1.name':        'Уральский федеральный университет',
-    'edu1.degree1':     'Магистратура — Математическое моделирование, 2018',
-    'edu1.degree2':     'Бакалавриат — Математическое моделирование, 2016',
-    'edu.courses.label': 'Курсы и сертификаты',
-
-    // Human languages
-    'lang.ru': 'Русский — родной',
-    'lang.en': 'Английский — B1–B2 (технические тексты, деловая переписка)',
-
-    // Experience
-    'exp.present':   'настоящее время',
-
-    'exp1.company': 'Tech Lead, Data & Analytics · Lamoda',
-    'exp1.context': 'e-commerce, топ-5 онлайн-ретейлеров СНГ, ~30 млн пользователей',
-    'exp1.bullet1': 'Руковожу командой 2–3 аналитиков: data modeling стандарты, code review, бэклог и stakeholder management',
-    'exp1.bullet2': 'Инициировал переход аналитической инфраструктуры на DataLens: унификация трансформаций, ускорение разработки',
-    'exp1.bullet3': 'Регулярно готовлю C-level аналитику по KPI склада, логистики и качества заказов',
-
-    'exp2.company': 'Senior Data Analyst · Lamoda',
-    'exp2.bullet1': 'Выявил рост дефектных заказов → разработал Defect Rate report (SQL + Power BI) → −50% брака, ~100 млн ₽/мес экономии',
-    'exp2.bullet2': 'Вывел в production 30+ дашбордов (Power BI / DataLens) → 2 000+ DAU, снижение time-to-insight',
-    'exp2.bullet3': 'Менторство 5 аналитиков: 3 из 5 выросли до Senior за 2 года; внедрил стандарты code review',
-    'exp2.bullet4': 'Автоматизировал KPI-отчётность логистики (Python + SQL) → устранил ~15 ч/нед ручной работы',
-
-    'exp3.company': 'Middle Data Analyst · Lamoda',
-    'exp3.bullet1': 'SQL-запросы для операционной отчётности: витрины >100 млн строк, оконные функции, CTE',
-    'exp3.bullet2': 'Создал первые Power BI шаблоны по качеству заказов — основа для масштабирования на весь операционный блок',
-
-    'exp4.company': 'Инженер-конструктор · ОКБ «Новатор»',
-    'exp4.location': 'Екатеринбург',
-    'exp4.bullet1': 'Количественный анализ испытательных данных, автоматизация обработки в Excel и Python',
-
-    // Footer
-    'footer.text': '© 2026 Александр Бушуев. Сделано с ❤️ и кофе.',
+  "ru": {
+    "meta.title": "Александр Бушуев — продуктовый аналитик",
+    "meta.desc": "Продуктовый аналитик: финтех и e-commerce. SQL, Python, Power BI, DataLens.",
+    "brand.name": "Александр Бушуев",
+    "hero.lead": "Продуктовый аналитик. Считаю, окупается ли продукт, и показываю, где он теряет клиентов.",
+    "hero.text": "Почти пять лет в финтехе и e-commerce: сначала Lamoda, теперь Точка. Строю воронки и когорты, собираю пайплайны данных и отчётность на SQL, Python, Power BI и DataLens. Мои дашборды в Lamoda каждый день открывали 2 000+ сотрудников, а отчёт Defect Rate помог вдвое снизить долю дефектных заказов — это около 100 млн ₽ чистой прибыли в месяц.",
+    "hero.status": "Ищу удалённую работу продуктовым или дата-аналитиком. Сейчас живу в Далате, Вьетнам.",
+    "hero.download": "Скачать резюме (PDF)",
+    "contact.telegram": "Telegram",
+    "contact.email": "Почта",
+    "contact.phone": "Телефон",
+    "sec.exp": "Опыт работы",
+    "sec.skills": "Навыки",
+    "sec.edu": "Образование",
+    "sec.courses": "Курсы",
+    "sec.lang": "Языки",
+    "sec.contacts": "Контакты",
+    "date.now": "сейчас",
+    "job0.org": "Точка",
+    "job0.note": "Финтех, банк для малого и среднего бизнеса",
+    "job0.r1.title": "Продуктовый аналитик, команда монетизации",
+    "job0.r1.b1": "Построил сквозную воронку платного продукта «Бюджеты» с когортной разбивкой (Oracle SQL, Power BI). Воронкой пользуются продуктовая команда, маркетинг и клиентские исследователи.",
+    "job0.r1.b2": "Собрал ежедневный пайплайн продуктовых данных: логи сайта из ClickHouse через Python попадают в Oracle, а процедура каждый день обновляет витрину для аналитики «Бюджетов».",
+    "job0.r1.b3": "Посчитал юнит-экономику и окупаемость связки «карта + фонд» на одного клиента — для тех, у кого нет ни карты, ни фонда: когорты и средневзвешенные остатки по фондам. Экономика оказалась слабой; команда проверила гипотезу голосовым исследованием, и низкий отклик подтвердился.",
+    "job0.r1.b4": "Написал скрипт сегментации клиентов и настроил на нём триггерные пуши и другие автоматические коммуникации.",
+    "job1.org": "Lamoda",
+    "job1.note": "Fashion e-commerce, топ-5 онлайн-ретейлеров СНГ, около 30 млн пользователей",
+    "job1.r1.title": "Tech Lead, Data & Analytics",
+    "job1.r1.b1": "Руководил командой из 2–3 аналитиков: стандарты data modeling, code review, бэклог и согласование приоритетов с бизнесом.",
+    "job1.r1.b2": "Инициировал переход аналитической инфраструктуры на DataLens: унифицировал слои трансформации данных, и новые дашборды стали делаться быстрее.",
+    "job1.r1.b3": "Готовил и защищал аналитику для C-level по KPI склада, логистики и качества заказов.",
+    "job1.r2.title": "Senior Data Analyst",
+    "job1.r2.b1": "Заметил системный рост доли дефектных заказов и с нуля сделал отчёт Defect Rate (SQL, Power BI). Доля брака снизилась на 50%, экономия — около 100 млн ₽ чистой прибыли в месяц.",
+    "job1.r2.b2": "Вывел в production 30+ регулярных дашбордов (Power BI, DataLens) для кросс-функциональных команд, ежедневная аудитория — 2 000+ сотрудников.",
+    "job1.r2.b3": "Выстроил менторство для 5 аналитиков: трое за два года выросли до Senior. Внедрил стандарты code review.",
+    "job1.r2.b4": "Автоматизировал отчётность по KPI логистики на Python и SQL и убрал около 15 часов ручной работы в неделю.",
+    "job1.r3.title": "Middle Data Analyst",
+    "job1.r3.b1": "Писал SQL для операционной отчётности: витрины на 100+ млн строк, оконные функции, CTE.",
+    "job1.r3.b2": "Сделал первые шаблоны отчётов Power BI по качеству заказов, на них потом масштабировали аналитику на весь операционный блок.",
+    "job2.org": "ОКБ «Новатор»",
+    "job2.note": "Екатеринбург",
+    "job2.r1.title": "Инженер-конструктор",
+    "job2.r1.b1": "Анализировал данные испытаний и автоматизировал их обработку в Excel и Python.",
+    "sk.product.k": "Продуктовая аналитика",
+    "sk.product.v": "Воронки, когортный анализ, окупаемость, сегментация клиентов, A/B-тесты, проверка гипотез",
+    "sk.sql.k": "SQL",
+    "sk.sql.v": "Oracle (процедуры), ClickHouse, Greenplum; оконные функции, CTE, оптимизация запросов",
+    "sk.py.k": "Python",
+    "sk.py.v": "Pandas, NumPy, Matplotlib, Seaborn; анализ данных, автоматизация, загрузка данных между базами",
+    "sk.bi.k": "BI",
+    "sk.bi.v": "Power BI (DAX, Power Query, модели данных), DataLens, Excel",
+    "sk.team.k": "Работа с командой",
+    "sk.team.v": "Stakeholder management, менторство, code review",
+    "edu.name": "Уральский федеральный университет, Институт математики и компьютерных наук",
+    "edu.degree": "Бакалавриат и магистратура, математическое моделирование",
+    "c1": "Аналитика данных, Яндекс Практикум",
+    "c2": "Симулятор аналитика, Karpov.Courses",
+    "c3": "Power BI Data Analyst (подготовка к PL-300), Microsoft Learn",
+    "c4": "DataLens: обучение и практика, Yandex Cloud",
+    "c5": "Python для анализа данных, Stepik",
+    "c6": "Практика SQL-запросов, SQL-EX.RU",
+    "c7": "Дизайн отчётов в Power BI, Power BI Design",
+    "lang.ru.k": "Русский",
+    "lang.ru.v": "родной",
+    "lang.en.k": "Английский",
+    "lang.en.v": "B1–B2: читаю техническую документацию, веду деловую переписку",
+    "footer": "© 2026 Александр Бушуев"
   },
-
-  en: {
-    // Navbar & brand
-    'brand.name':  'Alexander Bushuev',
-    'brand.title': 'Data Analyst',
-
-    // Nav tabs
-    'nav.portfolio': 'Portfolio',
-
-    // Modal
-    'modal.title':    'Get in touch',
-    'modal.call':     'Call',
-    'modal.telegram': 'Message on Telegram',
-    'modal.email':    'Send email',
-    'nav.resume':    'Resume',
-
-    // Hero
-    'hero.eyebrow': 'Open to new opportunities',
-    'hero.name':    'Alexander Bushuev',
-    'hero.role':    'Data Analyst & Analytics Tech Lead',
-    'hero.bio':     'Data Analyst and Analytics Tech Lead with 5+ years of e-commerce experience at Lamoda (top-5 CIS online retailer, ~30M users). Expert in BI reporting infrastructure: SQL, Power BI, DataLens, Python. Dashboards I designed serve 2,000+ daily users; a single analytical solution drives ~$1M+/month in net profit savings.',
-    'hero.contact':  'Get in touch',
-    'hero.download': 'Download CV',
-
-    // Contacts
-    'resume.city':      'Moscow',
-    'resume.city.long': 'Moscow, Russia',
-
-    // Portfolio
-    'skills.title':   'Skills',
-    'projects.title': 'Case Studies',
-
-    // Project 1
-    'project1.name':   'Defect Rate Report',
-    'project1.desc':   'Identified a systemic increase in defective orders and built the Defect Rate report from scratch (SQL + Power BI). Reduced defective order share by 50%, driving ~$1M+/month in net profit savings.',
-    'project1.metric': '−50% defects · ~$1M+/month savings',
-
-    // Project 2
-    'project2.name':   'Operational Dashboard Suite',
-    'project2.desc':   'Designed and delivered 30+ production dashboards (Power BI / DataLens) for cross-functional teams. Reduced time-to-insight across key operational metrics.',
-    'project2.metric': '2,000+ DAU · 30+ dashboards',
-
-    // Project 3
-    'project3.name':   'DataLens Migration',
-    'project3.desc':   'Initiated and delivered migration of core reporting infrastructure to DataLens. Unified data transformation layers, reducing average dashboard development time for the team.',
-    'project3.metric': 'Faster delivery · Unified stack',
-
-    // Project 4
-    'project4.name':   'Logistics KPI Automation',
-    'project4.desc':   'Automated daily logistics KPI reporting using Python (Pandas) + SQL. Eliminated routine manual work for the entire analytics team.',
-    'project4.metric': '~15 hrs/week manual work eliminated',
-
-    // Project 5
-    'project5.name':   'Analytics Team Development',
-    'project5.desc':   'Built a mentoring framework for 5 analysts: 3 out of 5 promoted to Senior within 2 years. Introduced code review standards and architectural decision templates.',
-    'project5.metric': '3 of 5 → Senior in 2 years',
-
-    // Resume section titles
-    'resume.contact':   'Contacts',
-    'resume.skills':    'Skills',
-    'resume.education': 'Education',
-    'resume.languages': 'Languages',
-    'resume.experience': 'Experience',
-
-    // Skill categories
-    'skills.cat.languages': 'Languages',
-    'skills.cat.bi':        'BI & Visualization',
-    'skills.cat.analytics': 'Analytics',
-    'skills.cat.tools':     'Tools',
-
-    // Education
-    'edu1.name':        'Ural Federal University (UrFU)',
-    'edu1.degree1':     'Master\'s — Mathematical Modeling, 2018',
-    'edu1.degree2':     'Bachelor\'s — Mathematical Modeling, 2016',
-    'edu.courses.label': 'Certifications & Courses',
-
-    // Human languages
-    'lang.ru': 'Russian — Native',
-    'lang.en': 'English — B1–B2 (technical docs, business correspondence)',
-
-    // Experience
-    'exp.present':   'Present',
-
-    'exp1.company': 'Tech Lead, Data & Analytics · Lamoda',
-    'exp1.context': 'Top-5 fashion e-commerce in the CIS (comparable to ASOS/Zalando), ~30M users',
-    'exp1.bullet1': 'Lead a team of 2–3 analysts: data modeling standards, code reviews, backlog alignment with business priorities',
-    'exp1.bullet2': 'Initiated and delivered reporting infrastructure migration to DataLens: unified transformation layers, reduced dev time',
-    'exp1.bullet3': 'Regularly present and defend C-level analytics on operational KPIs — warehouse, logistics, order quality',
-
-    'exp2.company': 'Senior Data Analyst · Lamoda',
-    'exp2.bullet1': 'Identified systemic defect growth → built Defect Rate report (SQL + Power BI) → −50% defects, ~$1M+/month savings',
-    'exp2.bullet2': 'Delivered 30+ production dashboards (Power BI / DataLens) → 2,000+ DAU, reduced time-to-insight',
-    'exp2.bullet3': 'Mentored 5 analysts: 3 of 5 promoted to Senior in 2 years; introduced code review process',
-    'exp2.bullet4': 'Automated logistics KPI reporting (Python + SQL) → eliminated ~15 hrs/week of manual work',
-
-    'exp3.company': 'Junior Data Analyst · Lamoda',
-    'exp3.bullet1': 'Advanced SQL for operational reporting: data marts with 100M+ rows, window functions, CTEs',
-    'exp3.bullet2': 'Built initial Power BI report templates for order quality — foundation for scaling across operations division',
-
-    'exp4.company': 'Design Engineer · OKB Novator',
-    'exp4.location': 'Yekaterinburg',
-    'exp4.bullet1': 'Quantitative analysis of test data; automated routine data processing in Excel and Python',
-
-    // Footer
-    'footer.text': '© 2026 Alexander Bushuev. Made with ❤️ and coffee.',
-  },
+  "en": {
+    "meta.title": "Alexander Bushuev — Product Analyst",
+    "meta.desc": "Product analyst in fintech and e-commerce. SQL, Python, Power BI, DataLens.",
+    "brand.name": "Alexander Bushuev",
+    "hero.lead": "Product analyst. I work out whether a product pays off and show where it loses customers.",
+    "hero.text": "Nearly five years in fintech and e-commerce: first Lamoda, now Tochka Bank. I build funnels and cohorts and set up data pipelines and reporting with SQL, Python, Power BI and DataLens. At Lamoda, my dashboards were opened by 2,000+ employees every day, and my Defect Rate report helped cut the share of defective orders in half — about 100M RUB (~$1M+) in net profit per month.",
+    "hero.status": "Looking for a remote product or data analyst role. Currently based in Dalat, Vietnam.",
+    "hero.download": "Download CV (PDF)",
+    "contact.telegram": "Telegram",
+    "contact.email": "Email",
+    "contact.phone": "Phone",
+    "sec.exp": "Experience",
+    "sec.skills": "Skills",
+    "sec.edu": "Education",
+    "sec.courses": "Courses",
+    "sec.lang": "Languages",
+    "sec.contacts": "Contacts",
+    "date.now": "present",
+    "job0.org": "Tochka Bank",
+    "job0.note": "Fintech, digital bank for small and medium businesses",
+    "job0.r1.title": "Product Analyst, Monetization team",
+    "job0.r1.b1": "Built an end-to-end conversion funnel for “Budgets”, a paid product, with cohort breakdown (Oracle SQL, Power BI). The funnel is used by the product team, marketing and customer researchers.",
+    "job0.r1.b2": "Built a daily product data pipeline: website logs go from ClickHouse to Oracle via Python, and a stored procedure refreshes the “Budgets” analytics table every day.",
+    "job0.r1.b3": "Calculated per-client unit economics and payback for a card + fund bundle aimed at clients with neither product, using cohorts and time-weighted average fund balances. The economics turned out weak; the team tested the hypothesis with customer phone interviews, which confirmed low demand.",
+    "job0.r1.b4": "Wrote a customer segmentation script and built trigger-based push notifications and other automated communications on top of it.",
+    "job1.org": "Lamoda",
+    "job1.note": "Fashion e-commerce, top-5 online retailer in the CIS (comparable to ASOS or Zalando), about 30M users",
+    "job1.r1.title": "Tech Lead, Data & Analytics",
+    "job1.r1.b1": "Led a team of 2–3 analysts: data modeling standards, code review, backlog and priority alignment with the business.",
+    "job1.r1.b2": "Initiated the move of analytics infrastructure to DataLens: unified the data transformation layers, so new dashboards got built faster.",
+    "job1.r1.b3": "Prepared and defended C-level analytics on warehouse, logistics and order quality KPIs.",
+    "job1.r2.title": "Senior Data Analyst",
+    "job1.r2.b1": "Spotted a systemic rise in defective orders and built the Defect Rate report from scratch (SQL, Power BI). The defect share dropped by 50%, saving about 100M RUB (~$1M+) in net profit per month.",
+    "job1.r2.b2": "Shipped 30+ production dashboards (Power BI, DataLens) for cross-functional teams, used daily by 2,000+ employees.",
+    "job1.r2.b3": "Set up mentoring for 5 analysts: three of them were promoted to Senior within two years. Introduced code review standards.",
+    "job1.r2.b4": "Automated logistics KPI reporting with Python and SQL, removing about 15 hours of manual work per week.",
+    "job1.r3.title": "Middle Data Analyst",
+    "job1.r3.b1": "Wrote SQL for operational reporting: data marts with 100M+ rows, window functions, CTEs.",
+    "job1.r3.b2": "Built the first Power BI templates for order quality, which later became the base for analytics across the whole operations division.",
+    "job2.org": "OKB Novator",
+    "job2.note": "Yekaterinburg",
+    "job2.r1.title": "Design Engineer",
+    "job2.r1.b1": "Analyzed test data and automated its processing in Excel and Python.",
+    "sk.product.k": "Product analytics",
+    "sk.product.v": "Funnels, cohort analysis, payback, customer segmentation, A/B tests, hypothesis testing",
+    "sk.sql.k": "SQL",
+    "sk.sql.v": "Oracle (stored procedures), ClickHouse, Greenplum; window functions, CTEs, query optimization",
+    "sk.py.k": "Python",
+    "sk.py.v": "Pandas, NumPy, Matplotlib, Seaborn; data analysis, automation, moving data between databases",
+    "sk.bi.k": "BI",
+    "sk.bi.v": "Power BI (DAX, Power Query, data modeling), DataLens, Excel",
+    "sk.team.k": "Teamwork",
+    "sk.team.v": "Stakeholder management, mentoring, code review",
+    "edu.name": "Ural Federal University, Institute of Mathematics and Computer Science",
+    "edu.degree": "Bachelor’s and Master’s degrees, Mathematical Modeling",
+    "c1": "Data Analytics, Yandex Practicum",
+    "c2": "Data Analyst Simulator, Karpov.Courses",
+    "c3": "Power BI Data Analyst (PL-300 preparation), Microsoft Learn",
+    "c4": "DataLens Training & Practice, Yandex Cloud",
+    "c5": "Python for Data Analysis, Stepik",
+    "c6": "SQL Practice, SQL-EX.RU",
+    "c7": "Report Design in Power BI, Power BI Design",
+    "lang.ru.k": "Russian",
+    "lang.ru.v": "native",
+    "lang.en.k": "English",
+    "lang.en.v": "B1–B2: technical documentation and business correspondence",
+    "footer": "© 2026 Alexander Bushuev"
+  }
 };
-
-let currentLang  = localStorage.getItem('lang')  || null;  // null = not yet decided
-let currentTheme = localStorage.getItem('theme') || 'dark';
-
-function applyTranslations(lang) {
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.getAttribute('data-i18n');
-    if (translations[lang][key] !== undefined) {
-      el.textContent = translations[lang][key];
-    }
-  });
-  document.documentElement.lang = lang;
-  document.title = lang === 'ru'
-    ? 'Александр Бушуев — Аналитик данных'
-    : 'Alexander Bushuev — Data Analyst';
-}
-
-function applyTheme(theme) {
-  document.documentElement.setAttribute('data-theme', theme);
-  document.querySelector('.theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
-  localStorage.setItem('theme', theme);
-}
-
-function switchTab(tabName) {
-  document.querySelectorAll('.tab').forEach(btn =>
-    btn.classList.toggle('active', btn.dataset.tab === tabName)
-  );
-  document.querySelectorAll('.tab-content').forEach(section =>
-    section.classList.toggle('active', section.id === tabName)
-  );
-}
 
 const PDF = { ru: 'BushuevA_RU.pdf', en: 'BushuevA_EN.pdf' };
 
-function setLang(lang) {
-  currentLang = lang;
-  document.querySelectorAll('.lang-btn').forEach(btn =>
-    btn.classList.toggle('active', btn.dataset.lang === lang)
-  );
-  applyTranslations(lang);
-  localStorage.setItem('lang', lang);
-  // Update download link to the correct PDF
-  const dlBtn = document.getElementById('downloadBtn');
-  if (dlBtn) {
-    dlBtn.href = PDF[lang];
-    dlBtn.download = PDF[lang];
-  }
+function readLang() {
+  try { return localStorage.getItem('lang'); } catch (e) { return null; }
+}
+function saveLang(lang) {
+  try { localStorage.setItem('lang', lang); } catch (e) { /* storage unavailable */ }
 }
 
-// ── Modal ──────────────────────────────────────────────────────────────────
-function openModal()  { document.getElementById('contactModal').classList.add('open'); }
-function closeModal() { document.getElementById('contactModal').classList.remove('open'); }
+function setLang(lang) {
+  const dict = translations[lang] || translations.ru;
+  document.querySelectorAll('[data-i18n]').forEach(el => {
+    const value = dict[el.dataset.i18n];
+    if (value !== undefined) el.textContent = value;
+  });
+  document.documentElement.lang = lang;
+  document.title = dict['meta.title'];
+  const desc = document.querySelector('meta[name="description"]');
+  if (desc) desc.setAttribute('content', dict['meta.desc']);
 
-// ── IP-based language detection ────────────────────────────────────────────
+  document.querySelectorAll('.lang-btn').forEach(btn =>
+    btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang))
+  );
+
+  const dl = document.getElementById('downloadBtn');
+  if (dl) {
+    dl.href = PDF[lang];
+    dl.setAttribute('download', PDF[lang]);
+  }
+  saveLang(lang);
+}
+
+// First visit: Russian for visitors from Russia, English for everyone else.
 async function detectLangByIP() {
   try {
     const res = await fetch('https://api.country.is/', { signal: AbortSignal.timeout(3000) });
     const { country } = await res.json();
     return country === 'RU' ? 'ru' : 'en';
-  } catch {
-    return 'ru'; // fallback on network error / timeout
+  } catch (e) {
+    return 'ru';
   }
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
-  applyTheme(currentTheme);
-
-  // Determine language: saved pref → IP detection → 'ru'
-  if (!currentLang) {
-    currentLang = await detectLangByIP();
-  }
-  setLang(currentLang);
-
-  document.querySelectorAll('.tab').forEach(btn =>
-    btn.addEventListener('click', () => switchTab(btn.dataset.tab))
-  );
-
-  document.getElementById('themeToggle').addEventListener('click', () => {
-    currentTheme = currentTheme === 'dark' ? 'light' : 'dark';
-    applyTheme(currentTheme);
-  });
-
   document.querySelectorAll('.lang-btn').forEach(btn =>
     btn.addEventListener('click', () => setLang(btn.dataset.lang))
   );
-
-  // Contact modal
-  document.getElementById('contactBtn').addEventListener('click', openModal);
-  document.getElementById('modalClose').addEventListener('click', closeModal);
-  document.getElementById('contactModal').addEventListener('click', e => {
-    if (e.target === e.currentTarget) closeModal();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeModal();
-  });
+  const saved = readLang();
+  setLang(saved || await detectLangByIP());
 });

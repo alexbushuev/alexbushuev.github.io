@@ -1,372 +1,181 @@
 <!DOCTYPE html>
-<html lang="ru" data-theme="dark">
+<html lang="ru">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Александр Бушуев — Аналитик данных</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Александр Бушуев — продуктовый аналитик</title>
+  <meta name="description" content="Продуктовый аналитик: финтех и e-commerce. SQL, Python, Power BI, DataLens.">
+  <link rel="preload" href="fonts/golos-text-cyrillic-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <div class="bg-mesh">
-    <div class="blob blob-1"></div>
-    <div class="blob blob-2"></div>
-    <div class="blob blob-3"></div>
-  </div>
-
-  <!-- ===== STICKY NAVBAR: left | center | right ===== -->
-  <header class="navbar">
-
-    <div class="navbar-brand">
-      <span class="brand-name" data-i18n="brand.name">Александр Бушуев</span>
-      <span class="brand-sep">/</span>
-      <span class="brand-title" data-i18n="brand.title">Аналитик данных</span>
+  <header class="top wrap">
+    <a class="name" data-i18n="brand.name" href="./">Александр Бушуев</a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" class="lang-btn" data-lang="ru" aria-pressed="true">RU</button>
+      <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
-
-    <div class="navbar-contacts">
-      <a href="mailto:alexbushuev.94@gmail.com" class="nc-link">alexbushuev.94@gmail.com</a>
-      <span class="nc-dot"></span>
-      <span class="nc-link">+7 912 638-49-19</span>
-      <span class="nc-dot"></span>
-      <span class="nc-link"><span data-i18n="resume.city">Москва</span></span>
-      <span class="nc-dot"></span>
-      <a href="https://t.me/bushuevan" target="_blank" class="nc-link">@bushuevan</a>
-      <span class="nc-dot"></span>
-      <a href="https://alexbushuev.github.io/" target="_blank" class="nc-link">alexbushuev.github.io</a>
-    </div>
-
-    <div class="navbar-controls">
-      <div class="lang-switcher">
-        <button class="lang-btn active" data-lang="ru">RU</button>
-        <span class="lang-sep">|</span>
-        <button class="lang-btn" data-lang="en">EN</button>
-      </div>
-      <button class="theme-btn" id="themeToggle" aria-label="Toggle theme">
-        <span class="theme-icon">☀️</span>
-      </button>
-    </div>
-
   </header>
 
-  <!-- ===== HERO — always visible ===== -->
-  <section class="hero-section">
-    <div class="hero-inner">
+  <main class="wrap">
 
-      <div class="hero-left">
-        <p class="hero-eyebrow" data-i18n="hero.eyebrow">Открыт к новым возможностям</p>
-        <h1 class="hero-name" data-i18n="hero.name">Александр Бушуев</h1>
-        <p class="hero-role" data-i18n="hero.role">Аналитик данных &amp; Tech Lead</p>
-        <p class="hero-bio" data-i18n="hero.bio">Аналитик данных и Tech Lead с 5+ годами опыта в e-commerce. Специализируюсь на BI-отчётности и аналитической инфраструктуре: SQL, Power BI, DataLens, Python. Разработанные дашборды используют 2 000+ сотрудников ежедневно, одно аналитическое решение принесло ~100 млн ₽ экономии чистой прибыли в месяц.</p>
-      </div>
-
-      <div class="hero-right">
-        <a href="mailto:alexbushuev.94@gmail.com" class="hc-item">
-          <span class="hc-icon">✉</span>
-          <span class="hc-text">alexbushuev.94@gmail.com</span>
-        </a>
-        <a href="tel:+79126384919" class="hc-item">
-          <span class="hc-icon">☎</span>
-          <span class="hc-text">+7 912 638-49-19</span>
-        </a>
-        <span class="hc-item">
-          <span class="hc-icon">◎</span>
-          <span class="hc-text" data-i18n="resume.city.long">Москва, Россия</span>
-        </span>
-        <a href="https://t.me/bushuevan" target="_blank" class="hc-item">
-          <span class="hc-icon">✈</span>
-          <span class="hc-text">@bushuevan</span>
-        </a>
-        <a href="https://alexbushuev.github.io/" target="_blank" class="hc-item">
-          <span class="hc-icon">🌐</span>
-          <span class="hc-text">alexbushuev.github.io</span>
-        </a>
-      </div>
-
-      <div class="hero-actions">
-        <button class="btn btn-primary" id="contactBtn" data-i18n="hero.contact">Связаться</button>
-        <a href="BushuevA_RU.pdf" class="btn btn-secondary" id="downloadBtn" download data-i18n="hero.download">Скачать резюме</a>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ===== TAB SWITCHER ===== -->
-  <div class="tab-bar">
-    <nav class="tabs">
-      <button class="tab active" data-tab="portfolio" data-i18n="nav.portfolio">Портфолио</button>
-      <button class="tab" data-tab="resume" data-i18n="nav.resume">Резюме</button>
-    </nav>
-  </div>
-
-  <!-- ===== CONTENT ===== -->
-  <main>
-
-    <!-- PORTFOLIO -->
-    <section id="portfolio" class="tab-content active">
-
-      <div class="section-block">
-        <h2 class="section-title" data-i18n="skills.title">Навыки</h2>
-        <div class="card section-panel">
-          <div class="skills-grid">
-            <span class="skill-badge">SQL (Advanced)</span>
-            <span class="skill-badge">Python</span>
-            <span class="skill-badge">Power BI</span>
-            <span class="skill-badge">DAX</span>
-            <span class="skill-badge">DataLens</span>
-            <span class="skill-badge">Power Query</span>
-            <span class="skill-badge">Pandas</span>
-            <span class="skill-badge">NumPy</span>
-            <span class="skill-badge">Matplotlib</span>
-            <span class="skill-badge">ETL/ELT</span>
-            <span class="skill-badge">A/B Testing</span>
-            <span class="skill-badge">Data Modeling</span>
-            <span class="skill-badge">Git</span>
-            <span class="skill-badge">Excel</span>
-            <span class="skill-badge">Seaborn</span>
-          </div>
+    <section class="intro">
+      <div class="intro-main">
+        <h1 class="lead" data-i18n="hero.lead">Продуктовый аналитик. Считаю, окупается ли продукт, и показываю, где он теряет клиентов.</h1>
+        <p class="intro-text" data-i18n="hero.text">Почти пять лет в финтехе и e-commerce: сначала Lamoda, теперь Точка. Строю воронки и когорты, собираю пайплайны данных и отчётность на SQL, Python, Power BI и DataLens. Мои дашборды в Lamoda каждый день открывали 2 000+ сотрудников, а отчёт Defect Rate помог вдвое снизить долю дефектных заказов — это около 100 млн ₽ чистой прибыли в месяц.</p>
+        <p class="status" data-i18n="hero.status">Ищу удалённую работу продуктовым или дата-аналитиком. Сейчас живу в Далате, Вьетнам.</p>
+        <div class="actions">
+          <a class="btn" id="downloadBtn" href="BushuevA_RU.pdf" download data-i18n="hero.download">Скачать резюме (PDF)</a>
+          <a class="plain" href="https://t.me/bushuevan" target="_blank" rel="noopener">Telegram</a>
+          <a class="plain" href="mailto:alexbushuev.94@gmail.com">alexbushuev.94@gmail.com</a>
         </div>
       </div>
-
-      <div class="section-block">
-        <h2 class="section-title" data-i18n="projects.title">Кейсы</h2>
-        <div class="projects-grid">
-
-          <div class="card project-card">
-            <div class="project-icon">🎯</div>
-            <h3 class="project-name" data-i18n="project1.name">Defect Rate Report</h3>
-            <p class="project-desc" data-i18n="project1.desc">Выявил системный рост дефектных заказов и с нуля разработал отчёт (SQL + Power BI). Снижение доли брака на 50%, экономия ~100 млн ₽ чистой прибыли в месяц.</p>
-            <div class="project-tags">
-              <span class="tag">SQL</span>
-              <span class="tag">Power BI</span>
-              <span class="tag">DAX</span>
-              <span class="tag">Data Analysis</span>
-            </div>
-            <div class="project-metric" data-i18n="project1.metric">−50% брака · ~100 млн ₽/мес</div>
-          </div>
-
-          <div class="card project-card">
-            <div class="project-icon">📊</div>
-            <h3 class="project-name" data-i18n="project2.name">Operational Dashboard Suite</h3>
-            <p class="project-desc" data-i18n="project2.desc">Спроектировал и вывел в production 30+ регулярных дашбордов (Power BI / DataLens) для кросс-функциональных команд. Сокращение time-to-insight по ключевым операционным метрикам.</p>
-            <div class="project-tags">
-              <span class="tag">Power BI</span>
-              <span class="tag">DataLens</span>
-              <span class="tag">Data Modeling</span>
-              <span class="tag">DAX</span>
-            </div>
-            <div class="project-metric" data-i18n="project2.metric">2 000+ DAU · 30+ дашбордов</div>
-          </div>
-
-          <div class="card project-card">
-            <div class="project-icon">🤖</div>
-            <h3 class="project-name" data-i18n="project4.name">Logistics KPI Automation</h3>
-            <p class="project-desc" data-i18n="project4.desc">Автоматизировал ежедневную операционную отчётность по KPI логистики с помощью Python (Pandas) + SQL. Устранена рутинная ручная работа для всей команды.</p>
-            <div class="project-tags">
-              <span class="tag">Python</span>
-              <span class="tag">Pandas</span>
-              <span class="tag">SQL</span>
-              <span class="tag">Automation</span>
-            </div>
-            <div class="project-metric" data-i18n="project4.metric">~15 ч/нед ручной работы устранено</div>
-          </div>
-
-          <div class="card project-card">
-            <div class="project-icon">⚡</div>
-            <h3 class="project-name" data-i18n="project3.name">DataLens Migration</h3>
-            <p class="project-desc" data-i18n="project3.desc">Инициировал и реализовал перевод аналитической инфраструктуры на DataLens. Унифицировал слои трансформации данных, что сократило среднее время разработки новых дашбордов.</p>
-            <div class="project-tags">
-              <span class="tag">DataLens</span>
-              <span class="tag">ETL/ELT</span>
-              <span class="tag">Architecture</span>
-              <span class="tag">Data Modeling</span>
-            </div>
-            <div class="project-metric" data-i18n="project3.metric">Ускорение разработки · Унификация стека</div>
-          </div>
-
-          <div class="card project-card">
-            <div class="project-icon">🏆</div>
-            <h3 class="project-name" data-i18n="project5.name">Analytics Team Development</h3>
-            <p class="project-desc" data-i18n="project5.desc">Выстроил систему менторства для 5 аналитиков: 3 из 5 получили повышение до Senior за 2 года. Внедрил стандарты code review и шаблоны архитектурных решений.</p>
-            <div class="project-tags">
-              <span class="tag">Team Lead</span>
-              <span class="tag">Mentoring</span>
-              <span class="tag">Code Review</span>
-              <span class="tag">Standards</span>
-            </div>
-            <div class="project-metric" data-i18n="project5.metric">3 из 5 → Senior за 2 года</div>
-          </div>
-
-        </div>
-      </div>
-
+      <!-- Photo is shown on the Russian version only -->
+      <picture class="photo">
+        <source srcset="photo-dark.jpg" media="(prefers-color-scheme: dark)">
+        <img src="photo.jpg" alt="Александр Бушуев" width="240" height="300">
+      </picture>
     </section>
 
-    <!-- RESUME -->
-    <section id="resume" class="tab-content">
-
-      <div class="resume-layout">
-
-        <!-- LEFT COLUMN -->
-        <div class="resume-left">
-
-          <div class="card resume-card">
-            <h2 class="resume-section-title" data-i18n="resume.contact">Контакты</h2>
-            <ul class="contact-list">
-              <li><span class="contact-icon">✉️</span><a href="mailto:alexbushuev.94@gmail.com">alexbushuev.94@gmail.com</a></li>
-              <li><span class="contact-icon">📞</span><a href="tel:+79126384919">+7 912 638-49-19</a></li>
-              <li><span class="contact-icon">✈️</span><a href="https://t.me/bushuevan" target="_blank">@bushuevan</a></li>
-              <li><span class="contact-icon">📍</span><span data-i18n="resume.city.long">Москва, Россия</span></li>
-              <li><span class="contact-icon">🌐</span><a href="https://alexbushuev.github.io/" target="_blank">alexbushuev.github.io</a></li>
-            </ul>
-          </div>
-
-          <div class="card resume-card">
-            <h2 class="resume-section-title" data-i18n="resume.skills">Навыки</h2>
-            <div class="skill-group">
-              <div class="skill-group-title" data-i18n="skills.cat.languages">Языки</div>
-              <div class="skills-grid small">
-                <span class="skill-badge">SQL</span>
-                <span class="skill-badge">Python</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title" data-i18n="skills.cat.bi">BI & Визуализация</div>
-              <div class="skills-grid small">
-                <span class="skill-badge">Power BI</span>
-                <span class="skill-badge">DataLens</span>
-                <span class="skill-badge">DAX</span>
-                <span class="skill-badge">Power Query</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title" data-i18n="skills.cat.analytics">Аналитика</div>
-              <div class="skills-grid small">
-                <span class="skill-badge">A/B Testing</span>
-                <span class="skill-badge">KPI Trees</span>
-                <span class="skill-badge">Data Quality</span>
-              </div>
-            </div>
-            <div class="skill-group">
-              <div class="skill-group-title" data-i18n="skills.cat.tools">Инструменты</div>
-              <div class="skills-grid small">
-                <span class="skill-badge">Git</span>
-                <span class="skill-badge">ETL/ELT</span>
-                <span class="skill-badge">Excel</span>
-                <span class="skill-badge">Pandas</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="card resume-card">
-            <h2 class="resume-section-title" data-i18n="resume.education">Образование</h2>
-            <div class="timeline-item">
-              <div class="timeline-period">2014 — 2018</div>
-              <div class="timeline-title" data-i18n="edu1.name">Уральский федеральный университет</div>
-              <div class="timeline-sub" data-i18n="edu1.degree1">Магистратура — Математическое моделирование, 2018</div>
-              <div class="timeline-sub" data-i18n="edu1.degree2">Бакалавриат — Математическое моделирование, 2016</div>
-            </div>
-            <div class="timeline-item">
-              <div class="timeline-period" data-i18n="edu.courses.label">Курсы</div>
-              <ul class="timeline-bullets">
-                <li>Яндекс.Практикум — Аналитика данных</li>
-                <li>Microsoft Learn — Power BI PL-300</li>
-                <li>Karpov.Courses — Симулятор аналитика</li>
-                <li>SQL-EX.RU · Stepik Python · Power BI Design</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="card resume-card">
-            <h2 class="resume-section-title" data-i18n="resume.languages">Языки</h2>
-            <ul class="contact-list">
-              <li><span class="contact-icon">🇷🇺</span><span data-i18n="lang.ru">Русский — родной</span></li>
-              <li><span class="contact-icon">🇬🇧</span><span data-i18n="lang.en">Английский — B1–B2</span></li>
-            </ul>
-          </div>
-
+    <section class="block" aria-labelledby="h-exp">
+      <h2 id="h-exp" data-i18n="sec.exp">Опыт работы</h2>
+      <div class="block-body">
+      <article class="job">
+        <div class="row">
+          <h3 data-i18n="job0.org">Точка</h3>
+          <span class="dates">07/2026 — <span data-i18n="date.now">сейчас</span></span>
         </div>
-
-        <!-- RIGHT COLUMN -->
-        <div class="resume-right">
-
-          <div class="card resume-card">
-            <h2 class="resume-section-title" data-i18n="resume.experience">Опыт работы</h2>
-
-            <div class="timeline-item">
-              <div class="timeline-period">01/2025 — <span data-i18n="exp.present">настоящее время</span></div>
-              <div class="timeline-title" data-i18n="exp1.company">Tech Lead, Data &amp; Analytics · Lamoda</div>
-              <div class="timeline-sub" data-i18n="exp1.context">e-commerce, топ-5 онлайн-ретейлеров СНГ, ~30 млн пользователей</div>
-              <ul class="timeline-bullets">
-                <li data-i18n="exp1.bullet1">Руковожу командой 2–3 аналитиков: data modeling стандарты, code review, бэклог и stakeholder management</li>
-                <li data-i18n="exp1.bullet2">Инициировал переход аналитической инфраструктуры на DataLens: унификация трансформаций, ускорение разработки</li>
-                <li data-i18n="exp1.bullet3">Регулярно готовлю C-level аналитику по KPI склада, логистики и качества заказов</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-period">2023 — 01/2025</div>
-              <div class="timeline-title" data-i18n="exp2.company">Senior Data Analyst · Lamoda</div>
-              <ul class="timeline-bullets">
-                <li data-i18n="exp2.bullet1">Выявил рост дефектных заказов → разработал Defect Rate report (SQL + Power BI) → −50% брака, ~100 млн ₽/мес экономии</li>
-                <li data-i18n="exp2.bullet2">Вывел в production 30+ дашбордов (Power BI / DataLens) → 2 000+ DAU, снижение time-to-insight</li>
-                <li data-i18n="exp2.bullet3">Менторство 5 аналитиков: 3 из 5 выросли до Senior за 2 года; внедрил стандарты code review</li>
-                <li data-i18n="exp2.bullet4">Автоматизировал KPI-отчётность логистики (Python + SQL) → устранил ~15 ч/нед ручной работы</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-period">02/2022 — 2023</div>
-              <div class="timeline-title" data-i18n="exp3.company">Middle Data Analyst · Lamoda</div>
-              <ul class="timeline-bullets">
-                <li data-i18n="exp3.bullet1">SQL-запросы для операционной отчётности: витрины >100 млн строк, оконные функции, CTE</li>
-                <li data-i18n="exp3.bullet2">Создал первые Power BI шаблоны по качеству заказов — основа для масштабирования на весь операционный блок</li>
-              </ul>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-period">2016 — 2022</div>
-              <div class="timeline-title" data-i18n="exp4.company">Инженер-конструктор · ОКБ «Новатор»</div>
-              <div class="timeline-sub" data-i18n="exp4.location">Екатеринбург</div>
-              <ul class="timeline-bullets">
-                <li data-i18n="exp4.bullet1">Количественный анализ испытательных данных, автоматизация обработки в Excel и Python</li>
-              </ul>
-            </div>
-
+        <p class="note" data-i18n="job0.note">Финтех, банк для малого и среднего бизнеса</p>
+        <div class="role">
+          <div class="row">
+            <h4 data-i18n="job0.r1.title">Продуктовый аналитик, команда монетизации</h4>
+            
           </div>
-
+          <ul>
+            <li data-i18n="job0.r1.b1">Построил сквозную воронку платного продукта «Бюджеты» с когортной разбивкой (Oracle SQL, Power BI). Воронкой пользуются продуктовая команда, маркетинг и клиентские исследователи.</li>
+            <li data-i18n="job0.r1.b2">Собрал ежедневный пайплайн продуктовых данных: логи сайта из ClickHouse через Python попадают в Oracle, а процедура каждый день обновляет витрину для аналитики «Бюджетов».</li>
+            <li data-i18n="job0.r1.b3">Посчитал юнит-экономику и окупаемость связки «карта + фонд» на одного клиента — для тех, у кого нет ни карты, ни фонда: когорты и средневзвешенные остатки по фондам. Экономика оказалась слабой; команда проверила гипотезу голосовым исследованием, и низкий отклик подтвердился.</li>
+            <li data-i18n="job0.r1.b4">Написал скрипт сегментации клиентов и настроил на нём триггерные пуши и другие автоматические коммуникации.</li>
+          </ul>
         </div>
+      </article>
+      <article class="job multi">
+        <div class="row">
+          <h3 data-i18n="job1.org">Lamoda</h3>
+          <span class="dates">02/2022 — 07/2026</span>
+        </div>
+        <p class="note" data-i18n="job1.note">Fashion e-commerce, топ-5 онлайн-ретейлеров СНГ, около 30 млн пользователей</p>
+        <div class="role">
+          <div class="row">
+            <h4 data-i18n="job1.r1.title">Tech Lead, Data &amp; Analytics</h4>
+            <span class="dates">01/2025 — 07/2026</span>
+          </div>
+          <ul>
+            <li data-i18n="job1.r1.b1">Руководил командой из 2–3 аналитиков: стандарты data modeling, code review, бэклог и согласование приоритетов с бизнесом.</li>
+            <li data-i18n="job1.r1.b2">Инициировал переход аналитической инфраструктуры на DataLens: унифицировал слои трансформации данных, и новые дашборды стали делаться быстрее.</li>
+            <li data-i18n="job1.r1.b3">Готовил и защищал аналитику для C-level по KPI склада, логистики и качества заказов.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="row">
+            <h4 data-i18n="job1.r2.title">Senior Data Analyst</h4>
+            <span class="dates">2023 — 01/2025</span>
+          </div>
+          <ul>
+            <li data-i18n="job1.r2.b1">Заметил системный рост доли дефектных заказов и с нуля сделал отчёт Defect Rate (SQL, Power BI). Доля брака снизилась на 50%, экономия — около 100 млн ₽ чистой прибыли в месяц.</li>
+            <li data-i18n="job1.r2.b2">Вывел в production 30+ регулярных дашбордов (Power BI, DataLens) для кросс-функциональных команд, ежедневная аудитория — 2 000+ сотрудников.</li>
+            <li data-i18n="job1.r2.b3">Выстроил менторство для 5 аналитиков: трое за два года выросли до Senior. Внедрил стандарты code review.</li>
+            <li data-i18n="job1.r2.b4">Автоматизировал отчётность по KPI логистики на Python и SQL и убрал около 15 часов ручной работы в неделю.</li>
+          </ul>
+        </div>
+        <div class="role">
+          <div class="row">
+            <h4 data-i18n="job1.r3.title">Middle Data Analyst</h4>
+            <span class="dates">02/2022 — 2023</span>
+          </div>
+          <ul>
+            <li data-i18n="job1.r3.b1">Писал SQL для операционной отчётности: витрины на 100+ млн строк, оконные функции, CTE.</li>
+            <li data-i18n="job1.r3.b2">Сделал первые шаблоны отчётов Power BI по качеству заказов, на них потом масштабировали аналитику на весь операционный блок.</li>
+          </ul>
+        </div>
+      </article>
+      <article class="job">
+        <div class="row">
+          <h3 data-i18n="job2.org">ОКБ «Новатор»</h3>
+          <span class="dates">2016 — 2022</span>
+        </div>
+        <p class="note" data-i18n="job2.note">Екатеринбург</p>
+        <div class="role">
+          <div class="row">
+            <h4 data-i18n="job2.r1.title">Инженер-конструктор</h4>
+            
+          </div>
+          <ul>
+            <li data-i18n="job2.r1.b1">Анализировал данные испытаний и автоматизировал их обработку в Excel и Python.</li>
+          </ul>
+        </div>
+      </article>
       </div>
+    </section>
 
+    <section class="block" aria-labelledby="h-skills">
+      <h2 id="h-skills" data-i18n="sec.skills">Навыки</h2>
+      <dl class="block-body pairs">
+        <dt data-i18n="sk.product.k">Продуктовая аналитика</dt><dd data-i18n="sk.product.v">Воронки, когортный анализ, окупаемость, сегментация клиентов, A/B-тесты, проверка гипотез</dd>
+        <dt data-i18n="sk.sql.k">SQL</dt><dd data-i18n="sk.sql.v">Oracle (процедуры), ClickHouse, Greenplum; оконные функции, CTE, оптимизация запросов</dd>
+        <dt data-i18n="sk.py.k">Python</dt><dd data-i18n="sk.py.v">Pandas, NumPy, Matplotlib, Seaborn; анализ данных, автоматизация, загрузка данных между базами</dd>
+        <dt data-i18n="sk.bi.k">BI</dt><dd data-i18n="sk.bi.v">Power BI (DAX, Power Query, модели данных), DataLens, Excel</dd>
+        <dt data-i18n="sk.team.k">Работа с командой</dt><dd data-i18n="sk.team.v">Stakeholder management, менторство, code review</dd>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="h-edu">
+      <h2 id="h-edu" data-i18n="sec.edu">Образование</h2>
+      <div class="block-body">
+        <div class="row">
+          <p class="strong" data-i18n="edu.name">Уральский федеральный университет, Институт математики и компьютерных наук</p>
+          <span class="dates">2012 — 2018</span>
+        </div>
+        <p class="note" data-i18n="edu.degree">Бакалавриат и магистратура, математическое моделирование</p>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="h-courses">
+      <h2 id="h-courses" data-i18n="sec.courses">Курсы</h2>
+      <ul class="block-body courses">
+        <li data-i18n="c1">Аналитика данных, Яндекс Практикум</li>
+        <li data-i18n="c2">Симулятор аналитика, Karpov.Courses</li>
+        <li data-i18n="c3">Power BI Data Analyst (подготовка к PL-300), Microsoft Learn</li>
+        <li data-i18n="c4">DataLens: обучение и практика, Yandex Cloud</li>
+        <li data-i18n="c5">Python для анализа данных, Stepik</li>
+        <li data-i18n="c6">Практика SQL-запросов, SQL-EX.RU</li>
+        <li data-i18n="c7">Дизайн отчётов в Power BI, Power BI Design</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="h-lang">
+      <h2 id="h-lang" data-i18n="sec.lang">Языки</h2>
+      <dl class="block-body pairs">
+        <dt data-i18n="lang.ru.k">Русский</dt><dd data-i18n="lang.ru.v">родной</dd>
+        <dt data-i18n="lang.en.k">Английский</dt><dd data-i18n="lang.en.v">B1–B2: читаю техническую документацию, веду деловую переписку</dd>
+      </dl>
+    </section>
+
+    <section class="block" aria-labelledby="h-contacts">
+      <h2 id="h-contacts" data-i18n="sec.contacts">Контакты</h2>
+      <dl class="block-body pairs">
+        <dt data-i18n="contact.telegram">Telegram</dt><dd><a href="https://t.me/bushuevan" target="_blank" rel="noopener">@bushuevan</a></dd>
+        <dt data-i18n="contact.email">Почта</dt><dd><a href="mailto:alexbushuev.94@gmail.com">alexbushuev.94@gmail.com</a></dd>
+        <dt data-i18n="contact.phone">Телефон</dt><dd><a href="tel:+79126384919">+7 912 638-49-19</a></dd>
+      </dl>
     </section>
 
   </main>
 
-  <footer>
-    <p data-i18n="footer.text">© 2026 Александр Бушуев. Сделано с ❤️ и кофе.</p>
+  <footer class="wrap">
+    <p data-i18n="footer">© 2026 Александр Бушуев</p>
   </footer>
-
-  <!-- ===== CONTACT MODAL ===== -->
-  <div class="modal-overlay" id="contactModal">
-    <div class="modal-card">
-      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <p class="modal-title" data-i18n="modal.title">Связаться</p>
-      <a href="tel:+79126384919" class="modal-btn">
-        <span class="modal-btn-icon">📞</span>
-        <span data-i18n="modal.call">Позвонить</span>
-      </a>
-      <a href="https://t.me/bushuevan" target="_blank" class="modal-btn">
-        <span class="modal-btn-icon">✈</span>
-        <span data-i18n="modal.telegram">Написать в Telegram</span>
-      </a>
-      <a href="mailto:alexbushuev.94@gmail.com" class="modal-btn">
-        <span class="modal-btn-icon">✉</span>
-        <span data-i18n="modal.email">Написать email</span>
-      </a>
-    </div>
-  </div>
 
   <script src="script.js"></script>
 </body>
