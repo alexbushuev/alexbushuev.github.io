@@ -363,3 +363,10 @@ footer p {
   .block h2 { position: static; }
   a { text-decoration: none; }
 }
+
+.role-note {
+  margin-top: 2px;
+  max-width: 64ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
