@@ -179,6 +179,8 @@ a { color: inherit; }
 }
 /* The English version goes without a photo */
 :root[lang="en"] .photo { display: none; }
+/* Page stays hidden for a moment while the language is being picked (see script.js) */
+.i18n-wait body { visibility: hidden; }
 .lead {
   max-width: 19em;
   font-size: clamp(30px, 4vw, 44px);

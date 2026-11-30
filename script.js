@@ -150,11 +150,23 @@ const translations = {
 
 const PDF = { ru: 'BushuevA_RU.pdf', en: 'BushuevA_EN.pdf' };
 
-function readLang() {
-  try { return localStorage.getItem('lang'); } catch (e) { return null; }
+const LANGS = ['ru', 'en'];
+const CHOICE_KEY = 'langChoice';   // set only when the visitor clicks RU/EN
+const AUTO_KEY = 'langAuto';       // IP result, cached for the current tab session only
+
+function storageGet(store, key) {
+  try { return store.getItem(key); } catch (e) { return null; }
 }
-function saveLang(lang) {
-  try { localStorage.setItem('lang', lang); } catch (e) { /* storage unavailable */ }
+function storageSet(store, key, value) {
+  try { store.setItem(key, value); } catch (e) { /* storage unavailable */ }
+}
+
+// ?lang=en or ?lang=ru in the link forces the language (not remembered).
+function langFromURL() {
+  try {
+    const lang = new URLSearchParams(location.search).get('lang');
+    return LANGS.includes(lang) ? lang : null;
+  } catch (e) { return null; }
 }
 
 function setLang(lang) {
@@ -177,24 +189,64 @@ function setLang(lang) {
     dl.href = PDF[lang];
     dl.setAttribute('download', PDF[lang]);
   }
-  saveLang(lang);
+  document.documentElement.classList.remove('i18n-wait');
 }
 
-// First visit: Russian for visitors from Russia, English for everyone else.
-async function detectLangByIP() {
+// Country lookup services, tried in order until one answers.
+const GEO_SERVICES = [
+  { url: 'https://api.country.is/', read: r => r.json().then(d => d.country) },
+  { url: 'https://get.geojs.io/v1/ip/country.json', read: r => r.json().then(d => d.country) },
+  { url: 'https://ipapi.co/country/', read: r => r.text() },
+];
+
+async function fetchCountry(service, ms) {
+  const ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+  const timer = setTimeout(() => ctrl && ctrl.abort(), ms);
   try {
-    const res = await fetch('https://api.country.is/', { signal: AbortSignal.timeout(3000) });
-    const { country } = await res.json();
-    return country === 'RU' ? 'ru' : 'en';
-  } catch (e) {
-    return 'ru';
+    const res = await fetch(service.url, ctrl ? { signal: ctrl.signal } : {});
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const code = String(await service.read(res)).trim().toUpperCase();
+    if (!/^[A-Z]{2}$/.test(code)) throw new Error('bad answer');
+    return code;
+  } finally {
+    clearTimeout(timer);
   }
+}
+
+// If every service is down or blocked, fall back to the browser's language.
+function langFromBrowser() {
+  const list = navigator.languages || [navigator.language || ''];
+  return list.some(l => /^ru\b/i.test(l)) ? 'ru' : 'en';
+}
+
+// Russian for visitors with a Russian IP, English for everyone else.
+async function detectLangByIP() {
+  for (const service of GEO_SERVICES) {
+    try {
+      const country = await fetchCountry(service, 1500);
+      return country === 'RU' ? 'ru' : 'en';
+    } catch (e) { /* try the next service */ }
+  }
+  return langFromBrowser();
 }
 
 document.addEventListener('DOMContentLoaded', async () => {
   document.querySelectorAll('.lang-btn').forEach(btn =>
-    btn.addEventListener('click', () => setLang(btn.dataset.lang))
+    btn.addEventListener('click', () => {
+      storageSet(localStorage, CHOICE_KEY, btn.dataset.lang);
+      setLang(btn.dataset.lang);
+    })
   );
-  const saved = readLang();
-  setLang(saved || await detectLangByIP());
+  // The old version saved the auto-detected language for good; drop it.
+  try { localStorage.removeItem('lang'); } catch (e) { /* storage unavailable */ }
+
+  const forced = langFromURL() || storageGet(localStorage, CHOICE_KEY)
+    || storageGet(sessionStorage, AUTO_KEY);
+  if (LANGS.includes(forced)) {
+    setLang(forced);
+    return;
+  }
+  const lang = await detectLangByIP();
+  storageSet(sessionStorage, AUTO_KEY, lang);
+  setLang(lang);
 });
