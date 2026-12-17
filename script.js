@@ -93,13 +93,13 @@ const translations = {
     "job0.r1.title": "Product Analyst, Monetization team",
     "job0.r1.b1": "Built an end-to-end conversion funnel for Budgets with cohort breakdown (Oracle SQL, Power BI). The funnel is used by the product team, marketing and customer researchers.",
     "job0.r1.b2": "Together with the team, defined and built the client activation metric for Budgets, showing whether a new subscriber actually starts using the service.",
-    "job0.r1.b3": "Moved the history of website logs from ClickHouse to Oracle with Python and wrote a stored procedure that refreshes the Budgets analytics table from Oracle data every day.",
+    "job0.r1.b3": "Moved the history of website logs from ClickHouse (columnar DB) to Oracle with Python and wrote a stored procedure that refreshes the Budgets analytics table from Oracle data every day.",
     "job0.r1.b4": "Calculated per-client unit economics and payback for a card + fund bundle aimed at clients with neither product, using cohorts and time-weighted average fund balances. The economics turned out weak; the team tested the hypothesis with customer phone interviews, which confirmed low demand.",
     "job1.org": "Lamoda",
     "job1.note": "Fashion e-commerce, top-5 online retailer in the CIS (comparable to ASOS or Zalando), about 30M users",
     "job1.r2.title": "Senior Data Analyst",
     "job1.r2.b1": "Spotted a systemic rise in defective orders and built the Defect Rate report from scratch (SQL, Power BI). The defect share dropped by 50%, saving about 100M RUB (~$1M+) in net profit per month.",
-    "job1.r2.b2": "Shipped 30+ production dashboards (Power BI, DataLens) for cross-functional teams, used daily by 2,000+ employees. Presented analytics on warehouse, logistics and order quality KPIs to C-level.",
+    "job1.r2.b2": "Shipped 30+ production dashboards in Power BI and DataLens (BI tool, similar to Looker Studio) for cross-functional teams, used daily by 2,000+ employees. Presented analytics on warehouse, logistics and order quality KPIs to C-level.",
     "job1.r2.b3": "Initiated and delivered the move of core reporting to DataLens: unified the data transformation layers, so new dashboards got built faster.",
     "job1.r2.b4": "Automated logistics KPI reporting with Python and SQL, removing about 15 hours of manual work per week.",
     "job1.r2.b5": "Led a team of 2–3 analysts (data modeling standards, code review, backlog) and mentored 5 analysts, three of whom were promoted to Senior within two years.",
@@ -112,7 +112,7 @@ const translations = {
     "sk.product.k": "Product analytics",
     "sk.product.v": "Funnels, cohort analysis, payback, customer segmentation, A/B tests, hypothesis testing",
     "sk.sql.k": "SQL",
-    "sk.sql.v": "Oracle (stored procedures), ClickHouse, Greenplum; window functions, CTEs, query optimization",
+    "sk.sql.v": "relational and columnar / MPP data warehouses (Oracle, ClickHouse, Greenplum); stored procedures, window functions, CTEs, query optimization",
     "sk.py.k": "Python",
     "sk.py.v": "Pandas, NumPy, Matplotlib, Seaborn; data analysis, automation, moving data between databases",
     "sk.bi.k": "BI",
@@ -135,7 +135,7 @@ const translations = {
     "footer": "© 2026 Aleksandr Bushuev",
     "job0.r1.b5": "Wrote a customer segmentation script and built trigger-based push notifications and other automated communications on top of it.",
     "job0.r1.note": "A cross-functional Monetization team (PM, engineering, design, QA, analytics, research) running five products. I cover Budgets, a new paid subscription service for planning income and expenses by category with limits, and Funds, a free service of auto-replenished accounts with 100,000+ clients.",
-    "job1.r2.note": "Delivery Operational Efficiency team, then Service Quality team. Stakeholders: delivery managers, from pickup point managers to the Director of Operations, and service quality managers.",
+    "job1.r2.note": "Delivery Operational Efficiency team, then Service Quality team. Stakeholders: delivery managers, from pickup point managers to the Director of Operations, and service quality managers. Worked with Greenplum (MPP warehouse, PostgreSQL-based).",
     "job1.r3.note": "Delivery Operational Efficiency team."
   }
 };
