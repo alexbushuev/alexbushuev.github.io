@@ -7,7 +7,8 @@ const translations = {
     "hero.lead": "Продуктовый аналитик. Считаю, окупается ли продукт, и показываю, где он теряет клиентов.",
     "hero.text": "Пять лет в аналитике финтеха и e-commerce: сначала Lamoda, теперь Точка, где веду аналитику платного сервиса «Бюджеты» и «Фондов». Строю воронки и когорты, собираю пайплайны данных и отчётность на SQL, Python, Power BI и DataLens. Мои дашборды в Lamoda каждый день открывали 2 000+ сотрудников, а отчёт Defect Rate помог вдвое снизить долю дефектных заказов — это около 100 млн ₽ чистой прибыли в месяц.",
     "hero.status": "Ищу удалённую работу продуктовым или дата-аналитиком. Сейчас живу в Далате, Вьетнам.",
-    "hero.download": "Скачать резюме (PDF)",
+    "hero.cvProduct": "Резюме продуктового аналитика",
+    "hero.cvData": "Резюме дата-аналитика",
     "contact.telegram": "Telegram",
     "contact.email": "Почта",
     "contact.phone": "Телефон",
@@ -64,7 +65,7 @@ const translations = {
     "lang.ru.k": "Русский",
     "lang.ru.v": "родной",
     "lang.en.k": "Английский",
-    "lang.en.v": "B1–B2: читаю техническую документацию, веду деловую переписку",
+    "lang.en.v": "B2 (Upper-Intermediate): читаю техническую документацию, веду деловую переписку",
     "footer": "© 2026 Александр Бушуев",
     "job0.r1.b5": "Написал скрипт сегментации клиентов и настроил на нём триггерные пуши и другие автоматические коммуникации.",
     "job0.r1.note": "Кросс-функциональная команда монетизации (PM, разработка, дизайн, QA, аналитика, исследования) ведёт пять продуктов. Моя зона — «Бюджеты», новый платный сервис по подписке для планирования доходов и расходов по статьям с лимитами, и «Фонды», бесплатный сервис автопополняемых счетов с аудиторией 100 000+.",
@@ -79,7 +80,8 @@ const translations = {
     "hero.lead": "Product analyst. I work out whether a product pays off and show where it loses customers.",
     "hero.text": "Five years of analytics in fintech and e-commerce: first Lamoda, now Tochka Bank, where I run analytics for Budgets, a paid service, and Funds. I build funnels and cohorts and set up data pipelines and reporting with SQL, Python, Power BI and DataLens. At Lamoda, my dashboards were opened by 2,000+ employees every day, and my Defect Rate report helped cut the share of defective orders in half — about 100M RUB (~$1M+) in net profit per month.",
     "hero.status": "Looking for a remote product or data analyst role. Currently based in Dalat, Vietnam.",
-    "hero.download": "Download CV (PDF)",
+    "hero.cvProduct": "Product Analyst CV",
+    "hero.cvData": "Data Analyst CV",
     "contact.telegram": "Telegram",
     "contact.email": "Email",
     "contact.phone": "Phone",
@@ -136,7 +138,7 @@ const translations = {
     "lang.ru.k": "Russian",
     "lang.ru.v": "native",
     "lang.en.k": "English",
-    "lang.en.v": "B1–B2: technical documentation and business correspondence",
+    "lang.en.v": "B2 (Upper-Intermediate): technical documentation and business correspondence",
     "footer": "© 2026 Alexander Bushuev",
     "job0.r1.b5": "Wrote a customer segmentation script and built trigger-based push notifications and other automated communications on top of it.",
     "job0.r1.note": "A cross-functional Monetization team (PM, engineering, design, QA, analytics, research) running five products. I cover Budgets, a new paid subscription service for planning income and expenses by category with limits, and Funds, a free service of auto-replenished accounts with 100,000+ clients.",
@@ -145,8 +147,6 @@ const translations = {
     "job1.r3.note": "Delivery Operational Efficiency team."
   }
 };
-
-const PDF = { ru: 'BushuevA_RU.pdf', en: 'BushuevA_EN.pdf' };
 
 const LANGS = ['ru', 'en'];
 const CHOICE_KEY = 'langChoice';   // set only when the visitor clicks RU/EN
@@ -182,11 +182,11 @@ function setLang(lang) {
     btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang))
   );
 
-  const dl = document.getElementById('downloadBtn');
-  if (dl) {
-    dl.href = PDF[lang];
-    dl.setAttribute('download', PDF[lang]);
-  }
+  document.querySelectorAll('[data-cv]').forEach(a => {
+    const file = `BushuevA_${a.dataset.cv}_${lang.toUpperCase()}.pdf`;
+    a.href = file;
+    a.setAttribute('download', file);
+  });
   document.documentElement.classList.remove('i18n-wait');
 }
 

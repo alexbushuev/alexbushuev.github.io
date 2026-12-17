@@ -1,0 +1,29 @@
+/* Print styles shared by all four CVs. Text lives in the HTML files next to this one. */
+@page { size: A4; margin: 9mm 13mm 8mm; }
+@font-face { font-family: Carlito; font-weight: 400; src: url("fonts/carlito-regular.woff2"); }
+@font-face { font-family: Carlito; font-weight: 700; src: url("fonts/carlito-bold.woff2"); }
+/* Carlito has no rouble sign */
+@font-face { font-family: Rouble; src: url("../fonts/golos-text-latin-ext-400-normal.woff2"); unicode-range: U+20BD; }
+
+:root { --ink: #202322; --muted: #5e6562; --rule: #d5dad6; --pine: #23574a; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font: 9.2pt/1.2 Carlito, Rouble, sans-serif; color: var(--ink); }
+a { color: inherit; text-decoration: none; }
+
+header { display: flex; justify-content: space-between; align-items: flex-end; gap: 8mm; }
+header img { width: 19mm; height: 23.75mm; object-fit: cover; border-radius: 1mm; }
+h1 { font-size: 20pt; line-height: 1.15; font-weight: 700; letter-spacing: -0.01em; }
+header p { color: var(--muted); }
+header .title { color: var(--pine); font-weight: 700; font-size: 11.5pt; margin-bottom: .6mm; }
+
+h2 { margin: 1.9mm 0 .8mm; padding-bottom: .3mm; border-bottom: .3mm solid var(--rule); color: var(--pine); font-size: 10.8pt; font-weight: 700; break-after: avoid; }
+h3 { font-size: 10pt; font-weight: 700; }
+.row { display: flex; justify-content: space-between; align-items: baseline; gap: 6mm; break-after: avoid; }
+.row span { color: var(--muted); white-space: nowrap; }
+.note { color: var(--muted); break-after: avoid; }
+.job + .job { margin-top: 1.7mm; }
+ul { list-style: none; margin-top: .4mm; }
+li { position: relative; padding-left: 3.6mm; margin-top: .35mm; break-inside: avoid; }
+li::before { content: "•"; position: absolute; left: .6mm; color: var(--pine); }
+.nb { white-space: nowrap; }
+b { font-weight: 700; }
