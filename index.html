@@ -127,6 +127,51 @@
       </dl>
     </section>
 
+    <section class="block" aria-labelledby="h-projects">
+      <h2 id="h-projects" data-i18n="sec.projects">Проекты по A/B-тестам</h2>
+      <div class="block-body">
+        <p class="note proj-note" data-i18n="proj.note">Учебные проекты на открытых данных, не рабочий опыт. Выводы и код в ноутбуках на GitHub.</p>
+        <div class="cards">
+          <article class="card">
+            <h3 data-i18n="p1.t">Email-рассылка: тест из трёх групп</h3>
+            <p class="meta" data-i18n="p1.m">Открытые данные, 64 тыс. клиентов</p>
+            <p data-i18n="p1.b">Письмо для мужчин, для женщин и без письма. Проверил SRM и баланс групп, учёл множественные сравнения, выручку считал через bootstrap. Письмо для мужчин подняло конверсию с 0,57% до 1,25%.</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/01_email_campaign_hillstrom.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="p2.t">Тест ворот в мобильной игре</h3>
+            <p class="meta" data-i18n="p2.m">Открытые данные, 90 тыс. игроков</p>
+            <p data-i18n="p2.b">Нашёл SRM в группах. Ретеншен 7-го дня при переносе ворот на 40-й уровень упал на 0,8 п.п. (19,0% → 18,2%). Рекомендация: оставить ворота на 30-м уровне.</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/02_cookie_cats_gate_test.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="p3.t">Реклама против заглушки (PSA)</h3>
+            <p class="meta" data-i18n="p3.m">Открытые данные, 588 тыс. пользователей</p>
+            <p data-i18n="p3.b">Реклама дала +0,77 п.п. конверсии (+43%). Показал, чего стоит сплит 96/4 для мощности, перекос групп по дням недели и ловушку «больше показов — больше покупок».</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/04_marketing_ad_vs_psa.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="p4.t">99 реальных экспериментов ASOS</h3>
+            <p class="meta" data-i18n="p4.m">Открытые данные ASOS</p>
+            <p data-i18n="p4.b">27,6% результатов значимы, после поправки на FDR остаётся 68 из 105. Половина «побед по ходу теста» в конце теста уже не значима: так выглядит подглядывание.</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/05_asos_99_experiments.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="p5.t">Какие заголовки повышают клики</h3>
+            <p class="meta" data-i18n="p5.m">Открытые данные Upworthy, 27 тыс. тестов</p>
+            <p data-i18n="p5.b">Признаки искал на одной выборке и проверил на другой: подтвердились 10 из 10, часть эффектов уменьшилась на 30–40%. Лучший вариант в тесте выигрывает меньше, чем кажется.</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/06_upworthy_headlines_replication.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+          <article class="card">
+            <h3 data-i18n="p6.t">Дизайн теста paywall для подписки</h3>
+            <p class="meta" data-i18n="p6.m">Симуляция, данные синтетические</p>
+            <p data-i18n="p6.b">Размер выборки и длительность, A/A-тест, CUPED (дисперсия ниже на 35%). Ежедневное подглядывание даёт 25% ложных побед вместо 5%.</p>
+            <a class="plain" href="https://github.com/alexbushuev/alexbushuev.github.io/blob/main/ab-tests/nb/03_subscription_paywall_test_design.ipynb" target="_blank" rel="noopener" data-i18n="proj.link">Ноутбук на GitHub</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="block" aria-labelledby="h-edu">
       <h2 id="h-edu" data-i18n="sec.edu">Образование</h2>
       <div class="block-body">
