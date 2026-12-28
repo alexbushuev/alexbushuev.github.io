@@ -20,6 +20,8 @@ var smoke: CPUParticles3D
 var dust: CPUParticles3D
 var impact: CPUParticles3D
 var shake := 0.0
+var dust_t := 0.0           # the dust trail runs while this is above zero
+var soft_dot: GradientTexture2D
 var draw_dist := 480.0
 var cam_d := 1.8
 var cam_dist := 5.0
@@ -31,17 +33,36 @@ var cam_air := 0.0
 var debug_close := false
 var last_path := 0
 
-func _particles(col: Color, size: float, life: float, amount: int, spread: float, vel: Vector2, grav: float) -> CPUParticles3D:
+# a round blob with a soft edge: without it every particle is a hard square
+func _soft_dot() -> GradientTexture2D:
+	if soft_dot == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.45, 1.0])
+		g.colors = PackedColorArray([Color.WHITE, Color(1, 1, 1, 0.75), Color(1, 1, 1, 0)])
+		soft_dot = GradientTexture2D.new()
+		soft_dot.gradient = g
+		soft_dot.width = 32
+		soft_dot.height = 32
+		soft_dot.fill = GradientTexture2D.FILL_RADIAL
+		soft_dot.fill_from = Vector2(0.5, 0.5)
+		soft_dot.fill_to = Vector2(1.0, 0.5)
+	return soft_dot
+
+# ramp: the colour over a particle's life. grow: size at death against size at birth. glow: adds light (sparks).
+func _particles(ramp: Array, size: float, life: float, amount: int, spread: float, vel: Vector2, grav: float, grow: float, glow := false) -> CPUParticles3D:
 	var p := CPUParticles3D.new()
 	var q := QuadMesh.new()
 	q.size = Vector2.ONE * size
 	var m := StandardMaterial3D.new()
 	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
-	m.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
-	m.albedo_color = col
-	if col.a < 1.0:
-		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	m.vertex_color_use_as_albedo = false
+	m.billboard_mode = BaseMaterial3D.BILLBOARD_PARTICLES
+	m.particles_anim_h_frames = 1
+	m.particles_anim_v_frames = 1
+	m.albedo_texture = _soft_dot()
+	m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	m.vertex_color_use_as_albedo = true
+	if glow:
+		m.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
 	q.material = m
 	p.mesh = q
 	p.lifetime = life
@@ -55,7 +76,24 @@ func _particles(col: Color, size: float, life: float, amount: int, spread: float
 	p.initial_velocity_max = vel.y
 	p.gravity = Vector3(0, grav, 0)
 	p.local_coords = false
+	p.scale_amount_min = 0.6
+	p.scale_amount_max = 1.3
+	var curve := Curve.new()
+	curve.max_value = max(1.0, grow)
+	curve.add_point(Vector2(0.0, 1.0))
+	curve.add_point(Vector2(1.0, grow))
+	p.scale_amount_curve = curve
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.5, 1.0])
+	g.colors = PackedColorArray(ramp)
+	p.color_ramp = g
 	add_child(p)
+	return p
+
+# a trail: keeps pouring out while it is switched on, instead of one puff
+func _trail(p: CPUParticles3D) -> CPUParticles3D:
+	p.one_shot = false
+	p.explosiveness = 0.0
 	return p
 
 func build(s: Sim) -> void:
@@ -83,10 +121,13 @@ func build(s: Sim) -> void:
 		ped_views.append(pv)
 	await get_tree().process_frame
 	_build_cars(theme)
-	sparks = _particles(Color(1.0, 0.75, 0.25), 0.06, 0.45, 26, 70.0, Vector2(3, 11), -9.0)
-	impact = _particles(Color(1.0, 0.9, 0.5), 0.09, 0.28, 14, 90.0, Vector2(2, 7), -3.0)
-	smoke = _particles(Color(0.85, 0.85, 0.88, 0.16), 0.45, 0.4, 5, 40.0, Vector2(0.5, 2), 1.0)
-	dust = _particles(Color(theme.grass[0]).lightened(0.2), 0.32, 0.4, 7, 60.0, Vector2(1, 4), -6.0)
+	var hot := [Color(1.0, 0.95, 0.7), Color(1.0, 0.6, 0.15), Color(0.8, 0.2, 0.05, 0.0)]
+	sparks = _particles(hot, 0.11, 0.55, 48, 70.0, Vector2(3, 11), -9.0, 0.4, true)
+	impact = _particles(hot, 0.2, 0.28, 18, 90.0, Vector2(2, 7), -3.0, 0.5, true)
+	var grey := Color(0.85, 0.85, 0.88)
+	smoke = _particles([Color(grey, 0.34), Color(grey, 0.18), Color(grey, 0.0)], 0.5, 0.7, 14, 40.0, Vector2(0.4, 1.4), 0.8, 2.6)
+	var soil: Color = Color(theme.grass[0]).lerp(Color("#b59a72"), 0.6)
+	dust = _trail(_particles([Color(soil, 0.55), Color(soil, 0.3), Color(soil, 0.0)], 0.55, 0.75, 26, 55.0, Vector2(0.8, 2.8), -1.0, 2.4))
 	world.update_visibility(s.me.s, draw_dist)
 
 # people crossing: each one the sim has gets a body from the pool, and gives it back when he is gone
@@ -186,10 +227,9 @@ func handle_event(e: Array) -> void:
 			var hv: float = float(e[1]) if e[1] != null else 2.0
 			shake = max(shake, clamp(hv * 0.035, 0.03, 0.3))
 			if hv > 3.0:
-				_fx(dust, sim.rd(sim.me).world(sim.me.s, sim.me.d, 0.1))
+				dust_t = max(dust_t, 0.3)
 		"dust":
-			if Engine.get_process_frames() % 6 == 0:
-				_fx(dust, sim.rd(sim.me).world(sim.me.s, sim.me.d, 0.1))
+			dust_t = max(dust_t, 0.12)
 
 func _process(delta: float) -> void:
 	if sim == null or cam == null or car_nodes.size() != sim.cars.size() or impact == null:
@@ -215,6 +255,10 @@ func _process(delta: float) -> void:
 				f = -f
 			node.global_transform = Transform3D(Basis.looking_at(f, Vector3.UP), p)
 			brake_nodes[i].visible = c.braking
+	dust_t = max(0.0, dust_t - delta)
+	if dust_t > 0.0:
+		dust.global_position = sim.rd(me).world(me.s - 0.7, me.d, 0.1)
+	dust.emitting = dust_t > 0.0
 	# slide smoke
 	if me.state == Sim.RIDE and me.slide and Engine.get_process_frames() % 5 == 0:
 		_fx(smoke, sim.rd(me).world(me.s - 0.6, me.d, 0.1))

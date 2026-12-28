@@ -244,6 +244,8 @@ func _draw() -> void:
 	var h: float = size.y
 	var kmh: int = int(round(sim.dial(me, me.v)))
 	var pad := 12.0
+	# season 0: frames per second, to judge on a real phone what the effects cost
+	_text(font_small, "%d fps" % Engine.get_frames_per_second(), Vector2(pad, h - 4.0), 11, Color(1, 1, 1, 0.6), HORIZONTAL_ALIGNMENT_LEFT, -1.0, 3)
 	# race time at the top: that is what the records table counts
 	var cx := w * 0.5
 	var tt: float = sim.stats.t_finish if sim.phase in ["finish", "over"] and sim.stats.t_finish > 0.0 else (sim.t if sim.phase == "race" else 0.0)

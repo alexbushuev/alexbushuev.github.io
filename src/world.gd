@@ -95,6 +95,7 @@ func _sky_material(t: Dictionary) -> PanoramaSkyMaterial:
 			for x in range(int(cx - rad - 2), int(cx + rad + 3)):
 				if y >= 0 and y < h and Vector2(x - cx, y - cy).length() < rad:
 					img.set_pixel(posmod(x, w), y, sc)
+	_clouds(img, t)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = 3
 	var stars: float = t.get("stars", 0.0)
@@ -106,6 +107,47 @@ func _sky_material(t: Dictionary) -> PanoramaSkyMaterial:
 	m.panorama = tex
 	m.filter = true
 	return m
+
+# Clouds from noise, sampled on a cylinder so the panorama joins up behind your back.
+func _clouds(img: Image, t: Dictionary) -> void:
+	var noise := FastNoiseLite.new()
+	noise.seed = int(t.get("seed", 1))
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.fractal_octaves = 4
+	noise.frequency = 1.0
+	var w := img.get_width()
+	var half := img.get_height() / 2
+	var dim: float = t.get("dim", 0.0)
+	var horizon := Color(t.sky[t.sky.size() - 1][0])
+	var tint := horizon.lerp(Color.WHITE, clamp(0.7 - dim * 2.5, 0.12, 0.7))
+	for x in w:
+		var a := TAU * x / w
+		var cx := cos(a) * 2.6
+		var cz := sin(a) * 2.6
+		for y in half:
+			var v := 1.0 - float(y) / half  # 1 at zenith, 0 at horizon
+			var n := noise.get_noise_3d(cx, v * 11.0, cz)
+			var k := smoothstep(0.0, 0.55, n) * smoothstep(0.02, 0.2, v) * (1.0 - smoothstep(0.55, 0.9, v))
+			if k > 0.0:
+				img.set_pixel(x, y, img.get_pixel(x, y).lerp(tint, k * 0.8))
+
+# The colour grade: each channel goes through its own curve, cool shadows and warm lights.
+func _grade(env: Environment, t: Dictionary) -> void:
+	var night: float = clamp(float(t.get("dim", 0.0)) * 4.0, 0.0, 1.0)
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0.0, 0.25, 0.5, 0.75, 1.0])
+	g.colors = PackedColorArray([
+		Color(0.0, 0.0, 0.02),
+		Color(0.22, 0.23, 0.27).lerp(Color(0.21, 0.24, 0.3), night),
+		Color(0.51, 0.5, 0.5),
+		Color(0.79, 0.765, 0.73).lerp(Color(0.77, 0.77, 0.77), night),
+		Color(1.0, 0.99, 0.95)])
+	var lut := GradientTexture1D.new()
+	lut.gradient = g
+	env.adjustment_enabled = true
+	env.adjustment_contrast = 1.06
+	env.adjustment_saturation = 1.14
+	env.adjustment_color_correction = lut
 
 func _make_environment(t: Dictionary, draw_dist: float) -> WorldEnvironment:
 	var env := Environment.new()
@@ -127,6 +169,7 @@ func _make_environment(t: Dictionary, draw_dist: float) -> WorldEnvironment:
 	env.fog_depth_curve = 1.0
 	env.fog_density = 1.0
 	env.fog_sky_affect = 0.0
+	_grade(env, t)
 	var we := WorldEnvironment.new()
 	we.environment = env
 	return we
