@@ -128,6 +128,8 @@ func build(s: Sim) -> void:
 	smoke = _particles([Color(grey, 0.34), Color(grey, 0.18), Color(grey, 0.0)], 0.5, 0.7, 14, 40.0, Vector2(0.4, 1.4), 0.8, 2.6)
 	var soil: Color = Color(theme.grass[0]).lerp(Color("#b59a72"), 0.6)
 	dust = _trail(_particles([Color(soil, 0.55), Color(soil, 0.3), Color(soil, 0.0)], 0.55, 0.75, 26, 55.0, Vector2(0.8, 2.8), -1.0, 2.4))
+	for p in [sparks, impact, smoke]:
+		_fx(p, s.road.world(s.me.s + 12.0, 0.0, -0.6))
 	world.update_visibility(s.me.s, draw_dist)
 
 # people crossing: each one the sim has gets a body from the pool, and gives it back when he is gone

@@ -239,20 +239,33 @@ func _wants_branch(r: Rider, i: int) -> bool:
 	return bool(r.take.get(i, false))
 
 # Through the junction: whoever passes the split in the outer lane on that side goes down the side road.
+# You also have the whole mouth of the junction to make up your mind: steer in late, or back out.
 func _update_path(r: Rider, prev_s: float) -> void:
 	if r.path == 0:
 		for i in road.branches.size():
 			var b: Road = road.branches[i]
-			if prev_s < b.s0 and r.s >= b.s0 and r.d * b.side > 3.6:
+			var at_split: bool = prev_s < b.s0 and r.s >= b.s0 and r.d * b.side > 3.6
+			var late: bool = r.is_me and r.s > b.s0 and r.s < b.s0 + b.mouth and r.d * b.side > max(2.8, road.main_offset(b, r.s - b.s0) * b.side - b.half - 0.3)
+			if at_split or late:
+				var off: float = road.main_offset(b, r.s - b.s0)
 				r.path = i + 1
 				r.s -= b.s0
-				r.d -= b.side * 5.4
+				r.d -= off
 				r.lane = clamp(r.d, -b.half + 0.8, b.half - 0.8)
 				if r.is_me:
 					show_banner("Срезка" if b.kind == "cut" else "Объезд")
 				break
 	else:
 		var b2: Road = rd(r)
+		if r.is_me and r.s >= 0.0 and r.s < b2.mouth:
+			var main_d: float = road.main_offset(b2, r.s, r.d)
+			if main_d * b2.side < 2.0:
+				r.path = 0
+				r.s += b2.s0
+				r.d = main_d
+				r.lane = clamp(r.d, -5.4, 5.4)
+				_calc_ps(r)
+				return
 		if r.s >= b2.length:
 			r.s = b2.s1 + (r.s - b2.length)
 			r.d += b2.side * 5.4

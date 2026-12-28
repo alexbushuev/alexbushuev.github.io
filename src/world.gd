@@ -313,7 +313,8 @@ func _add_gantry(kind: String, s: float) -> void:
 		chunks[i].add_child(mi)
 
 func _decor_transform(s: float, d: float, yaw_extra: float, scale_v := 1.0) -> Transform3D:
-	var p := road.world(s, d, 0.0)
+	# a touch into the ground far out, so that a long wall on a slope shows no gap under it
+	var p := road.world(s, d, ground_y(s, d) - (0.2 if abs(d) > Road.EDGE + 8.0 else 0.0))
 	var f := road.fwd_at(s)
 	var h := atan2(f.x, -f.z)  # 0 means facing -Z
 	var b := Basis(Vector3.UP, -h + yaw_extra).scaled(Vector3.ONE * scale_v)
@@ -414,6 +415,30 @@ func _place_decor() -> Dictionary:
 		s3 += 18.0
 	return placed
 
+const G_OFFS := [0.0, 5.0, 22.0, 70.0, 180.0]   # metres out from the road's edge
+const G_DROP := [0.0, -0.25, 0.25, 1.2, 4.0]
+
+# height of the ground against the road at s, at ribbon line j on one side
+func _ground_line(s: float, side: int, j: int, flat: float, hill: float) -> float:
+	var wob: float = sin(s * 0.013 + side * 1.7 + j) * (0.0 if j < 2 else 2.2 * j)
+	var y: float = G_DROP[j] + wob
+	if j >= 1:
+		y = lerp(y, -0.15, flat) + hill * [0.0, 11.0, 12.0, 7.0, 4.0][j]
+	return y - 0.02
+
+# the same anywhere between the lines: houses and trees stand on the ground, not at the height of the asphalt
+func ground_y(s: float, d: float) -> float:
+	var w: float = abs(d) - Road.EDGE
+	if w <= 0.0:
+		return 0.0
+	var side := 1 if d > 0.0 else -1
+	var flat := _zone_flat(s)
+	var hill := _zone_hill(s)
+	for j in G_OFFS.size() - 1:
+		if w <= G_OFFS[j + 1]:
+			return lerp(_ground_line(s, side, j, flat, hill), _ground_line(s, side, j + 1, flat, hill), (w - G_OFFS[j]) / (G_OFFS[j + 1] - G_OFFS[j]))
+	return _ground_line(s, side, G_OFFS.size() - 1, flat, hill)
+
 func _road_mesh(s0: float, s1: float, road_mat: Material, ground_mat: Material, road_dark: Material) -> ArrayMesh:
 	var mesh := ArrayMesh.new()
 	var steps := int(ceil((s1 - s0) / 6.0))
@@ -456,8 +481,6 @@ func _road_mesh(s0: float, s1: float, road_mat: Material, ground_mat: Material, 
 	var gv := PackedVector3Array()
 	var gc := PackedColorArray()
 	var gi := PackedInt32Array()
-	var offs := [0.0, 5.0, 22.0, 70.0, 180.0]
-	var drop := [0.0, -0.25, 0.25, 1.2, 4.0]
 	var coarse := int(ceil((s1 - s0) / 16.0))
 	var base := 0
 	for side in [-1, 1]:
@@ -466,18 +489,14 @@ func _road_mesh(s0: float, s1: float, road_mat: Material, ground_mat: Material, 
 			var band := int(s / 24.0) % 2
 			var flat := _zone_flat(s)
 			var hill := _zone_hill(s)
-			for j in offs.size():
-				var w: float = side * (Road.EDGE + offs[j])
-				var wob: float = sin(s * 0.013 + side * 1.7 + j) * (0.0 if j < 2 else 2.2 * j)
-				var y: float = drop[j] + wob
-				if j >= 1:
-					y = lerp(y, -0.15, flat) + hill * [0.0, 11.0, 12.0, 7.0, 4.0][j]
-				gv.append(road.world(s, w, y - 0.02))
+			for j in G_OFFS.size():
+				var w: float = side * (Road.EDGE + G_OFFS[j])
+				gv.append(road.world(s, w, _ground_line(s, side, j, flat, hill)))
 				gc.append(g1 if (band + j) % 2 == 0 else g2)
 		for i in coarse:
-			for j in offs.size() - 1:
-				var a: int = base + i * offs.size() + j
-				var b: int = a + offs.size()
+			for j in G_OFFS.size() - 1:
+				var a: int = base + i * G_OFFS.size() + j
+				var b: int = a + G_OFFS.size()
 				if side > 0:
 					gi.append_array([a, b, a + 1, a + 1, b, b + 1])
 				else:
@@ -683,13 +702,16 @@ func _strip(on: Road, sa: float, sb: float, step: float, across: Array, cols: Ar
 		for j in across.size() - 1:
 			var a0: Array = across[j]
 			var a1: Array = across[j + 1]
-			var q := [on.world(s, a0[0], a0[1]), on.world(s, a1[0], a1[1]), on.world(e, a0[0], a0[1]), on.world(e, a1[0], a1[1])]
+			# a point across may move with s: then it is given as a function of s
+			var at := func(v: Variant, x: float) -> float: return (v as Callable).call(x) if v is Callable else float(v)
+			var ds := [at.call(a0[0], s), at.call(a1[0], s), at.call(a0[0], e), at.call(a1[0], e)]
+			var q := [on.world(s, ds[0], a0[1]), on.world(s, ds[1], a1[1]), on.world(e, ds[2], a0[1]), on.world(e, ds[3], a1[1])]
 			var colr: Color = cols[j] if typeof(cols[j]) == TYPE_COLOR else (cols[j] as Callable).call(s)
 			for k in [0, 2, 1, 1, 2, 3]:
 				pc[0].append(q[k])
 				pc[1].append(colr)
 				if uv_mode:
-					var uu: float = 0.0 if k in [0, 2] else 1.0
+					var uu: float = (ds[k] / on.edge + 1.0) * 0.5
 					var vv: float = (s if k in [0, 1] else e) / 8.0
 					pc[2].append(Vector2(uu, vv))
 		s = e
@@ -819,7 +841,13 @@ func _build_branch(bi: int, ground_mat: Material) -> void:
 		sb -= 2.0
 	var mat := _branch_material(b.kind)
 	var white := Color.WHITE
-	_strip(b, sa, sb, 4.0, [[-b.edge, 0.0], [b.edge, 0.0]], [white], by_chunk, _with_vertex_white(mat), true)
+	var side_mat := _with_vertex_white(mat)
+	var clip := func(s: float, want: float) -> float:
+		if s > b.mouth + 30.0 and s < b.length - b.mouth - 60.0:
+			return want
+		var at: float = road.main_offset(b, s) * b.side   # the branch's middle, out from the main road's
+		return b.side * clamp(max(want * b.side, Road.EDGE - 0.8 - at), -b.edge, b.edge)   # 0.8: over the kerb, so the way in is open
+	_strip(b, 0.0, b.length, 2.0, [[clip.bind(-b.edge), 0.012], [clip.bind(b.edge), 0.012]], [white], by_chunk, side_mat, true)
 	var g1 := Color(theme.grass[0])
 	var g2 := Color(theme.grass[1])
 	var gcol := func(s: float) -> Color: return g1 if int(s / 24.0) % 2 == 0 else g2

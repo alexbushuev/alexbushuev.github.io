@@ -27,6 +27,7 @@ var city := false
 # a branch: where it leaves and rejoins the main road, on which side, and what it is
 var kind := ""
 var side := 1
+var mouth := 0.0       # how far along a branch you can still ride over to it from the main road
 var s0 := 0.0
 var s1 := 0.0
 var bumps: Array = []    # potholes on a shortcut, [s, d]
@@ -302,6 +303,8 @@ func _make_branch(f: Dictionary) -> void:
 		pts[i] = q2
 	b.from_points(pts)
 	branches.append(b)
+	while b.mouth < b.length * 0.4 and main_offset(b, b.mouth) * b.side < EDGE + b.half * 0.7:
+		b.mouth += 2.0
 	f["branch"] = branches.size() - 1
 	# potholes on the shortcut
 	if cut:
@@ -309,6 +312,14 @@ func _make_branch(f: Dictionary) -> void:
 		while s < b.length - 50.0:
 			s += _rng.randf_range(35.0, 70.0)
 			b.bumps.append([s, _rng.randf_range(-b.half + 0.7, b.half - 0.7)])
+
+# how far to the right of the main road's middle the point (bs, d) of branch b lies
+func main_offset(b: Road, bs: float, d := 0.0) -> float:
+	var p := b.world(bs, d)
+	var s: float = b.s0 + bs if bs < b.length * 0.5 else b.s1 - (b.length - bs)
+	for i in 5:
+		s += (p - world(s, 0.0)).dot(fwd_at(s))
+	return (p - world(s, 0.0)).dot(right[_i(s)])
 
 # main-road progress for a point on branch i
 func branch_prog(bi: int, s: float) -> float:
